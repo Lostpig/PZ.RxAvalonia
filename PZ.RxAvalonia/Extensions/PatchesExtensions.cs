@@ -23,6 +23,7 @@ public static class PatchesExtensions
 
     public static T ItemsSourceEx<T, TValue>(this T control, ReactiveList<TValue> list) where T : ItemsControl
     {
+        control.SetValue(ItemsControl.ItemsSourceProperty!, list.AsEnumerable());
         return control._set(ItemsControl.ItemsSourceProperty!, obs: list.Current);
     }
 
