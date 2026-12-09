@@ -83,7 +83,9 @@ public class CachedList<TControl, TState> : ComponentBase
 
         for (var i = index; i < _itemsPanel.Children.Count; i++)
         {
-            _itemsPanel.Children[i].IsVisible = false;
+            var ctrl = (TControl)_itemsPanel.Children[i]!;
+            ctrl.Collapsed();
+            ctrl.IsVisible = false;
         }
     }
 }

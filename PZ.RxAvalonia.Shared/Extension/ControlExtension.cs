@@ -62,5 +62,16 @@ public static class ControlExtensions
 
         return null;
     }
+
+    public static TElement ClassEx<TElement>(this TElement control, Func<string> getter)
+        where TElement : Control
+    {
+        static void setter(TElement el, string value)
+        {
+            el.Classes.Clear();
+            el.Classes.Set(value, true);
+        }
+        return control._set(setter, getter);
+    }
 }
 

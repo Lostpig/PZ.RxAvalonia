@@ -18,11 +18,12 @@ public class LogService
 
     public void Log(string message)
     {
-        Debug.WriteLine(message);
+        var logText = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.ff}] {message}" + Environment.NewLine;
+        Debug.WriteLine(logText);
         try
         {
             var logFile = GetLogFilePath();
-            File.AppendAllText(logFile, message, Encoding.UTF8);
+            File.AppendAllText(logFile, logText, Encoding.UTF8);
         }
         catch (Exception ex)
         {
@@ -33,8 +34,7 @@ public class LogService
 
     public void Error(Exception ex)
     {
-        string exceptionLog = $"\r\n[{DateTime.Now:yyyy-MM-dd HH:mm:ss.ff}] {ex}\r\n";
-        Log(exceptionLog);
+        Log(ex.Message);
     }
 }
 

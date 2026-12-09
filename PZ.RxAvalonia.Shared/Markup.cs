@@ -7,6 +7,7 @@ using PZ.RxAvalonia.Shared.Extension;
 using Material.Icons.Avalonia;
 using MIcon = Material.Icons.MaterialIconKind;
 using Uc = Ursa.Controls;
+using PZ.RxAvalonia.Helpers;
 
 namespace PZ.RxAvalonia.Shared;
 
@@ -260,6 +261,13 @@ public static class Markup
     public static Uc.NumericIntUpDown PzNumericInt(Func<int?> getter)
     {
         return new Uc.NumericIntUpDown()._set(avap: Uc.NumericIntUpDown.ValueProperty, getter: getter);
+    }
+
+    public static Border PzBorder(double left = 0, double top = 0, double right = 0, double bottom = 0)
+    {
+        return new Border()
+            .BorderThickness(left, top, right, bottom)
+            .BorderBrush(ResourceHelpers.StaticColor("SemiColorBorder", Application.Current!));
     }
 }
 

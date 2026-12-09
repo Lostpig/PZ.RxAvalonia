@@ -13,6 +13,11 @@ public class DialogService(Window mainWindow)
         var opt = ConfirmDialog(title, message);
         return ShowDialog(opt);
     }
+    public Task<DialogReturn<int>> DeleteConfirm(string? title = null, string? message = null)
+    {
+        var opt = DeleteConfirmDialog(title, message);
+        return ShowDialog(opt);
+    }
     public Task<DialogReturn<int>> Alert(string message, string? title = null)
     {
         title ??= TranslateService.GetBaseField("Alert");
@@ -73,11 +78,6 @@ public class DialogService(Window mainWindow)
                 new(TranslateService.GetBaseField("Cancel"), Uc.DialogResult.Cancel) { Styles = ["Tertiary"] },
             ]
         };
-    }
-
-    public static bool IsSureResult(Uc.DialogResult res)
-    {
-        return res == Uc.DialogResult.OK || res == Uc.DialogResult.Yes;
     }
 }
 

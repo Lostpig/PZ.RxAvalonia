@@ -11,8 +11,7 @@ using PZ.RxAvalonia.Shared.Validtions;
 
 namespace PZ.RxAvalonia.Shared.Extension;
 
-
-internal static class UrsaExtensions
+public static class UrsaExtensions
 {
     public static T FormLabel<T>(this T control, string label) where T : Control
     {
