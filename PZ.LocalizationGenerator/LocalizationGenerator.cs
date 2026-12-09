@@ -88,9 +88,10 @@ public class LocalizationGenerator : IIncrementalGenerator
     }
     private static MemberDeclarationSyntax CreateUpdateMethod(LocalizationNameSpace item)
     {
-        var fieldsCode = item.Fields.Select(f => $"{item.NameSpace}.{f} = getText(\"{f}\");");
+        var fieldsCode = item.Fields.Distinct().Select(f => $"{item.NameSpace}.{f} = getText(\"{f}\");");
 
         var code = $@"
+            #nullable enable
             public void Update{item.NameSpace}(Dictionary<string, string>? dict)
             {{
                 {string.Join("\r\n", fieldsCode)}
@@ -104,6 +105,7 @@ public class LocalizationGenerator : IIncrementalGenerator
                     return key;
                 }}
             }}
+            #nullable disable
         ";
 
         return SyntaxFactory.ParseMemberDeclaration(code)!;

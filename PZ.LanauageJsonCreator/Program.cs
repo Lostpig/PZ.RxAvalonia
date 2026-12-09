@@ -34,6 +34,7 @@ JsonSerializerOptions options = new()
     Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(UnicodeRanges.All)
 };
 
+Console.WriteLine("PZ Language Generator " + typeof(Program).Assembly.GetName().Version);
 try
 {
     var langText = File.ReadAllText(languageFile);
@@ -81,6 +82,12 @@ void GeneratorLanguage(LanguageItem item, List<LocalizationNameSpace> nss)
         var oldDict = oldJson?.Namespaces.FirstOrDefault(n => n.NameSpace == ns.NameSpace)?.Fields;
         foreach (var k in ns.Fields)
         {
+            if (fns.Fields.ContainsKey(k))
+            {
+                Console.WriteLine($"Duplicate key {k} in namespace {ns.NameSpace}, skipping...");
+                continue;
+            }
+
             string? v = null;
             oldDict?.TryGetValue(k, out v);
             fns.Fields.Add(k, v ?? $"_MISS_{k}");
