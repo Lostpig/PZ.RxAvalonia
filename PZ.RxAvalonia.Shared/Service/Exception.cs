@@ -4,10 +4,7 @@ public class ExceptionService(BroadcastService broadcast, LogService logger)
 {
     private static string FormatException(Exception ex)
     {
-        return ex switch
-        {
-            _ => string.Format("Error: {0}", ex.Message),
-        };
+        return string.Format("Error: {0}", ex.Message);
     }
 
     private readonly BroadcastService _broadcast = broadcast;

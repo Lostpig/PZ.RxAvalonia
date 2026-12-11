@@ -26,14 +26,14 @@ public class ThanValidtion<T> : ValidationBase, IDataValidation<T?> where T : st
     {
         if (!v.HasValue) return false;
 
-        switch (Operation)
+        return Operation switch
         {
-            case ThanOperation.Greater: return v.Value.CompareTo(Value) > 0;
-            case ThanOperation.GreaterEqual: return v.Value.CompareTo(Value) >= 0;
-            case ThanOperation.Less: return v.Value.CompareTo(Value) < 0;
-            case ThanOperation.LessEqual: return v.Value.CompareTo(Value) <= 0;
-            default: return false;
-        }
+            ThanOperation.Greater => v.Value.CompareTo(Value) > 0,
+            ThanOperation.GreaterEqual => v.Value.CompareTo(Value) >= 0,
+            ThanOperation.Less => v.Value.CompareTo(Value) < 0,
+            ThanOperation.LessEqual => v.Value.CompareTo(Value) <= 0,
+            _ => false,
+        };
     }
 }
 

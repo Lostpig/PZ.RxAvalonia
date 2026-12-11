@@ -50,6 +50,7 @@ public class DialogService(Window mainWindow)
         {
             Title = title,
             Icon = MIcon.Info,
+            IconClass = "Warning",
             BoxButtons = [
                 new(TranslateService.GetBaseField("OK"), Uc.DialogResult.OK),
                 new(TranslateService.GetBaseField("Cancel"), Uc.DialogResult.Cancel) { Styles = ["Tertiary"] },
@@ -62,6 +63,7 @@ public class DialogService(Window mainWindow)
         {
             Title = title,
             Icon = MIcon.Alert,
+            IconClass = "Warning",
         };
     }
     public static MessageBox DeleteConfirmDialog(string? title = null, string? message = null)
@@ -73,6 +75,7 @@ public class DialogService(Window mainWindow)
         {
             Title = title,
             Icon = MIcon.Alert,
+            IconClass = "Danger",
             BoxButtons = [
                 new(TranslateService.GetBaseField("Delete"), Uc.DialogResult.OK){ Styles = ["Danger"] },
                 new(TranslateService.GetBaseField("Cancel"), Uc.DialogResult.Cancel) { Styles = ["Tertiary"] },

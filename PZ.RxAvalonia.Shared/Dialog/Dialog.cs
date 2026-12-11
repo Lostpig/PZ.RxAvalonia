@@ -39,7 +39,7 @@ public class Dialog<T> : ComponentBase, IDialogContext
         return HStackPanel(Aligns.Left)
             .Spacing(8)
             .Children(
-                MaterialIcon(_content.Icon),
+                MaterialIcon(_content.Icon).Classes(_content.IconClass),
                 PzText(_content.Title, "H5")
                     .Theme(StaticResource<ControlTheme>("TitleTextBlock"))
             );

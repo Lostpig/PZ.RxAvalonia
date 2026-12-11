@@ -7,15 +7,20 @@ public class LogService
 {
     private static string GetLogFilePath()
     {
+        return Path.Combine(LogDirPath, $"log_{DateTime.Now:yyyyMMdd}.txt");
+    }
+    private static string GetLogDirPath()
+    {
         string root = AppDomain.CurrentDomain.BaseDirectory;
         string logDir = Path.Join(root, "Logs");
         if (!Directory.Exists(logDir))
         {
             Directory.CreateDirectory(logDir);
         }
-        return Path.Combine(logDir, $"log_{DateTime.Now:yyyyMMdd}.txt");
+        return logDir;
     }
 
+    public static string LogDirPath => GetLogDirPath();
     public void Log(string message)
     {
         var logText = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.ff}] {message}" + Environment.NewLine;
@@ -34,7 +39,7 @@ public class LogService
 
     public void Error(Exception ex)
     {
-        Log(ex.Message);
+        Log(ex.Message + Environment.NewLine + ex.StackTrace);
     }
 }
 

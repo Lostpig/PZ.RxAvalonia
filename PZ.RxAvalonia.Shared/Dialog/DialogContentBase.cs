@@ -7,6 +7,7 @@ public abstract class DialogContentBase<T> : ComponentBase
 {
     public string Title { get; set; } = "";
     public MIcon Icon { get; set; } = MIcon.Dialogue;
+    public string IconClass { get; set; } = "";
     public abstract DialogReturn<T> GetReturn(DialogResult buttonValue);
     public abstract bool Check(DialogResult buttonValue);
     public abstract DialogButton[] Buttons();
